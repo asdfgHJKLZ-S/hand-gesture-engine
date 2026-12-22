@@ -1,0 +1,17 @@
+{
+  "name": "GestureCore — محرك تتبع اليد والإيماءات",
+  "short_name": "GestureCore",
+  "description": "تطبيق تفاعلي لتتبع اليدين والتعرف على الإيماءات مع ألعاب وتأثيرات 3D.",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#05080f",
+  "theme_color": "#06b6d4",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%230b132b'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='108'>✋</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

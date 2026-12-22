@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#05080f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <title>محرك تتبع اليد والإيماءات | Hand Gesture Core Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Hidden/Background Camera Feed (auto-mirrored on front camera) -->
+    <video id="cameraVideo" class="stage-layer camera-video" autoplay playsinline webkit-playsinline muted></video>
+
+    <!-- Mode Rendering Container (Three.js canvas / Air Draw canvas / Future plugins) -->
+    <div id="modeLayer" class="stage-layer mode-layer"></div>
+
+    <!-- Hand Skeleton & Bounding Box Overlay -->
+    <canvas id="skeletonCanvas" class="stage-layer skeleton-canvas"></canvas>
+
+    <!-- Subtle Vignette for HUD Readability -->
+    <div class="stage-layer stage-vignette"></div>
+
+    <!-- Transparent Top HUD Bar -->
+    <header class="hud-bar">
+      <div class="hud-group hud-status">
+        <div class="brand-badge" title="Core Gesture Engine">
+          <span class="status-dot" id="engineStatusDot"></span>
+          <span class="brand-title">GestureCore</span>
+        </div>
+
+        <div class="hud-pill gesture-pill" aria-live="polite">
+          <span class="pill-label">الإيماءة</span>
+          <span id="gestureDisplay" class="pill-value mono">—</span>
+        </div>
+
+        <div class="hud-pill hands-pill">
+          <span class="pill-label">الأيدي</span>
+          <div class="hand-badges">
+            <span id="leftHandBadge" class="hand-chip" data-active="false">Left</span>
+            <span id="rightHandBadge" class="hand-chip" data-active="false">Right</span>
+          </div>
+        </div>
+
+        <div class="hud-pill fps-pill">
+          <span class="pill-label">FPS</span>
+          <span id="fpsDisplay" class="pill-value mono">0</span>
+        </div>
+      </div>
+
+      <div class="hud-group hud-controls">
+        <label class="select-wrap" title="اختيار الكاميرا (مثل Iriun Webcam)">
+          <span class="control-icon" aria-hidden="true">📷</span>
+          <select id="cameraSelect" class="hud-select" aria-label="اختر الكاميرا">
+            <option value="">جاري البحث عن الكاميرات...</option>
+          </select>
+        </label>
+
+        <button id="flipCameraBtn" class="hud-btn" type="button" title="قلب الكاميرا (أمامية / خلفية)">
+          <span>🔄 قلب</span>
+        </button>
+
+        <button id="toggleSkeletonBtn" class="hud-btn active" type="button" title="إظهار / إخفاء هيكل اليد">
+          <span class="btn-dot"></span>
+          <span>الهيكل</span>
+        </button>
+
+        <button id="fullscreenBtn" class="hud-btn" type="button" title="ملء الشاشة">
+          <span>ملء الشاشة</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Compact Mode Selector Dock -->
+    <aside class="mode-dock" aria-label="اختيار الوضع">
+      <div class="dock-header">الأوضاع</div>
+      <div id="modeList" class="mode-list"></div>
+      <div id="modeHint" class="mode-hint">اختر وضعاً لبدء التفاعل</div>
+    </aside>
+
+    <!-- Mode-Specific Mini Controls (injected dynamically if a mode provides them) -->
+    <div id="modeExtras" class="mode-extras"></div>
+
+    <!-- Loading / Error Banner -->
+    <div id="overlayBanner" class="overlay-banner">
+      <div class="banner-card">
+        <div class="spinner" id="bannerSpinner"></div>
+        <h1 id="bannerTitle">جاري تشغيل محرك تتبع اليد...</h1>
+        <p id="bannerMessage">يرجى السماح بالوصول إلى الكاميرا لتحميل MediaPipe HandLandmarker.</p>
+        <button id="bannerRetryBtn" class="hud-btn primary hidden" type="button">إعادة المحاولة</button>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
